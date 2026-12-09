@@ -33,7 +33,7 @@ export function HeroMediaStage({ hero, items }: Props) {
         <SpeedVideo
           key={hero.videoUrl}
           src={hero.videoUrl}
-          poster={hero.posterUrl}
+          poster={hero.posterUrl || HERO_IMAGES[0]?.src}
           playbackRate={hero.playbackRate}
           autoplay={hero.autoplay}
           muted={hero.muted}
@@ -41,11 +41,11 @@ export function HeroMediaStage({ hero, items }: Props) {
           labels={videoLabels}
           className="aspect-[16/11] w-full"
         />
-        <div className="flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-clinical">
+        <div className="flex flex-col gap-1 border-t border-line bg-white px-4 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
+          <p className="text-xs font-semibold text-navy">
             {labels.mediaEyebrow}
           </p>
-          <p className="text-[11px] text-slate">{labels.mediaNote}</p>
+          <p className="text-xs leading-relaxed text-slate">{labels.mediaNote}</p>
         </div>
       </div>
     );

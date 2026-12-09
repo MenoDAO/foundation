@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale } from "../lib/locale";
+import { ROUTES } from "../lib/constants";
 import { useHomeContent } from "../lib/use-home-content";
 import {
   useFoundationHero,
@@ -12,7 +12,6 @@ import { WhatsAppLink } from "./WhatsAppLink";
 import { IconArrowRight, IconArrowUpRight } from "./illustrations/HeroIcons";
 
 export function HomeHero() {
-  const { t } = useLocale();
   const c = useHomeContent();
   const h = c.hero;
   const hero = useFoundationHero();
@@ -23,34 +22,12 @@ export function HomeHero() {
       aria-labelledby="home-hero-title"
       className="relative overflow-hidden bg-surface"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-gold-light/25 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-52 h-80 w-80 rounded-full bg-clinical-light/20 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 md:px-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-3 pt-7 sm:pt-9 lg:pt-10">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-clinical sm:text-[11px]">
-            {c.eyebrow}
-          </p>
-          <p className="ml-auto text-[10px] font-medium uppercase tracking-[0.18em] text-slate sm:text-[11px]">
-            {h.location}
-          </p>
-        </div>
-
-        <div className="grid gap-8 pb-9 pt-7 sm:pt-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-10 lg:pt-9">
-          <div className="lg:col-span-6 xl:col-span-5">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-gold" />
-              {t.common.brandLocation}
-            </div>
+      <div className="mx-auto max-w-7xl px-5 md:px-6">
+        <div className="grid gap-8 pb-8 pt-9 sm:pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14 lg:pb-12 lg:pt-14">
+          <div>
             <h1
               id="home-hero-title"
-              className="text-balance text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] text-navy sm:text-[3.15rem] lg:text-[3.5rem] xl:text-[3.9rem]"
+              className="text-balance text-[2.35rem] font-semibold leading-[1.06] tracking-[-0.035em] text-navy sm:text-[3.15rem] lg:text-[3.5rem] xl:text-[3.9rem]"
             >
               {c.h1}
             </h1>
@@ -59,17 +36,17 @@ export function HomeHero() {
               {c.subhead}
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 grid gap-2.5 min-[420px]:flex min-[420px]:flex-wrap">
               <a
                 href="#get-involved"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-gold px-5 py-3 text-sm font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(240,150,10,0.8)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 {c.primaryCta}
                 <IconArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="#pathway-schools"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-navy/25 bg-white/70 px-5 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:border-navy/60 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                href={`${ROUTES.involved}#pathway-schools`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-navy/25 bg-white px-5 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:border-navy/60 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 {c.secondaryCta}
                 <IconArrowRight className="h-4 w-4" />
@@ -77,15 +54,15 @@ export function HomeHero() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 xl:col-span-7">
+          <div className="min-w-0">
             <HeroMediaStage hero={hero} items={mediaItems} />
           </div>
         </div>
 
         <div className="border-t border-line py-6">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate">
+          <h2 className="text-sm font-semibold text-navy">
             {h.standardsLabel}
-          </p>
+          </h2>
 
           <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-3">
             {h.standards.map((item, i) => (
@@ -93,14 +70,8 @@ export function HomeHero() {
                 key={item.label}
                 className={`flex gap-3 ${i === 0 ? "" : "sm:border-l sm:border-line sm:pl-8"}`}
               >
-                <span
-                  aria-hidden
-                  className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${
-                    i === 0 ? "bg-gold" : i === 1 ? "bg-clinical" : "bg-mint"
-                  }`}
-                />
                 <div>
-                  <dt className="text-[12px] font-semibold text-navy">{item.label}</dt>
+                  <dt className="text-sm font-semibold text-navy">{item.label}</dt>
                   <dd className="mt-1 text-[13px] leading-relaxed text-slate">
                     {item.detail}
                   </dd>
@@ -119,7 +90,7 @@ export function HomeHero() {
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
               <span>Non-profit Company Limited by Guarantee</span>
               <span aria-hidden className="h-3 w-px bg-line" />
-              <span>Mombasa, Kenya</span>
+              <span>{h.location}</span>
             </p>
           </div>
         </div>

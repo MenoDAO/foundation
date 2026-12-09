@@ -5,7 +5,7 @@ import { useLocale } from "./lib/locale";
 import { useHomeContent } from "./lib/use-home-content";
 import { useFoundationSite } from "./lib/foundation-site";
 import { ROUTES } from "./lib/constants";
-import { Eyebrow, TruthBadge } from "./components/TruthBadge";
+import { TruthBadge } from "./components/TruthBadge";
 import { Reveal } from "./components/Reveal";
 import { FounderLetter } from "./components/FounderLetter";
 import { HomeHero } from "./components/HomeHero";
@@ -23,17 +23,13 @@ import {
 
 const challengeIcons = [IconDisease, IconBarrier, IconAccess];
 const pillarIcons = [IconSchool, IconClinic, IconPool];
-const accents = ["bg-gold", "bg-clinical", "bg-mint"];
 
-function short(body: string, max = 132) {
-  const sentence = body.split(/(?<=\.)\s/)[0] || body;
-  return sentence.length > max ? `${sentence.slice(0, max).trimEnd()}…` : sentence;
-}
 
 export default function HomePage() {
   const { t } = useLocale();
   const c = useHomeContent();
   const site = useFoundationSite();
+  const impactLabel = t.nav.items.find(({ href }) => href === ROUTES.impact)?.label;
 
   const impactValues = [
     site?.impact.registeredMembers,
@@ -47,121 +43,86 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <MediaRibbon />
 
       <section className="border-t border-line bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
-          <Reveal>
-            <div className="max-w-2xl">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-coral">
-                The reality we work in
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold text-navy md:text-3xl">
-                {c.challengeTitle}
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {c.challengeCards.map((card, i) => {
-              const Icon = challengeIcons[i];
-              return (
-                <Reveal key={card.title} delay={i * 80}>
-                  <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-shadow duration-300 hover:shadow-lg md:p-6">
-                    <div className="flex items-start justify-between">
-                      <span
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-line ${accents[i]}`}
-                      >
-                        <Icon />
-                      </span>
-                      <span className="text-2xl font-semibold text-line">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <h2 className="max-w-md text-balance text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+              {c.challengeTitle}
+            </h2>
+            <div className="divide-y divide-line border-y border-line">
+              {c.challengeCards.map((card, i) => {
+                const Icon = challengeIcons[i];
+                return (
+                  <article key={card.title} className="flex items-start gap-4 py-5">
+                    <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-surface">
+                      <Icon />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-navy">{card.title}</h3>
+                      <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-slate">{card.body}</p>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-navy md:text-xl">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate">{short(card.body)}</p>
                   </article>
-                </Reveal>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-[#f4f9fc] via-white to-[#fff8ec]">
+      <section className="border-t border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
-          <Reveal>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-clinical">
-                  One continuous pathway
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold text-navy md:text-3xl">
-                  {c.pillarsTitle}
-                </h2>
-              </div>
-              <p className="max-w-md text-sm text-slate">{t.work.intro}</p>
-            </div>
-          </Reveal>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">{c.pillarsTitle}</h2>
+          <p className="mt-3 max-w-prose text-base leading-relaxed text-slate">{t.work.intro}</p>
+          <div className="mt-8 grid gap-y-6 md:grid-cols-3 md:gap-x-8">
             {c.pillars.map((pillar, i) => {
               const Icon = pillarIcons[i];
               return (
-                <Reveal key={pillar.title} delay={i * 90}>
-                  <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-                    <div className={`h-1.5 w-full ${accents[i]}`} />
-                    <div className="flex flex-1 flex-col p-6">
-                      <span
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface ring-1 ring-line ${accents[i]}`}
-                      >
-                        <Icon />
-                      </span>
-                      <h3 className="mt-4 text-lg font-semibold leading-snug text-navy md:text-xl">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">
-                        {short(pillar.body, 118)}
-                      </p>
-                      <Link
-                        href={pillar.href}
-                        className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-clinical transition-colors hover:text-navy"
-                      >
-                        {pillar.cta}
-                      </Link>
-                    </div>
-                  </article>
-                </Reveal>
+                <article key={pillar.title} className="flex flex-col items-start border-t border-line pt-5">
+                  <span aria-hidden className="grid h-10 w-10 place-items-center rounded-lg bg-white">
+                    <Icon />
+                  </span>
+                  <h3 className="mt-3 text-xl font-semibold leading-snug text-navy">{pillar.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">{pillar.body}</p>
+                  <Link href={pillar.href}
+                    className="mt-4 inline-flex min-h-11 items-center rounded text-sm font-semibold text-navy underline decoration-line underline-offset-4 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">
+                    {pillar.cta}
+                  </Link>
+                </article>
               );
             })}
           </div>
         </div>
       </section>
 
-      <section className="bg-navy py-12 text-white md:py-14" aria-label={t.impact.eyebrow}>
+      <section className="bg-navy py-12 text-white md:py-14" aria-labelledby="foundation-impact-title">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="foundation-impact-title" className="text-3xl font-semibold tracking-tight">{impactLabel}</h2>
+            <Link href={ROUTES.impact} className="rounded text-sm font-semibold text-gold-light underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              {t.impact.eyebrow}
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-3">
             {t.impact.strip.map((stat, index) => (
               <div key={stat.label} className="border-t border-white/15 pt-6">
                 <p className="text-3xl font-semibold tabular-nums text-gold-light md:text-4xl">
                   <AnimatedStat value={impactValues[index]} />
                 </p>
                 <p className="mt-1 text-sm font-medium text-white">{stat.label}</p>
-                <p className="mt-1 text-[11px] text-white/60">{stat.caption}</p>
+                <p className="mt-1 text-xs text-white/75">{stat.caption}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      <MediaRibbon />
       <FounderLetter />
 
       <section id="get-involved" className="scroll-mt-24 border-t border-line bg-card">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 md:grid-cols-2 md:px-6 md:py-16">
           <Reveal>
-            <Eyebrow>{c.involvedEyebrow}</Eyebrow>
             <h2 className="mt-3 text-2xl font-semibold text-navy md:text-3xl">
               {c.involvedTitle}
             </h2>
@@ -178,17 +139,13 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={80}>
             <article className="relative h-full overflow-hidden rounded-2xl border border-line bg-white p-6">
-              <div
-                aria-hidden
-                className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold-light/25 blur-2xl"
-              />
               <div className="relative">
                 <TruthBadge category="protocol" />
                 <h3 className="mt-4 text-lg font-semibold text-navy md:text-xl">
                   {c.schoolTeaserTitle}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate">
-                  {short(c.schoolTeaserBody, 160)}
+                  {c.schoolTeaserBody}
                 </p>
                 <Link
                   href={`${ROUTES.involved}#pathway-schools`}
