@@ -40,14 +40,9 @@ export function MediaRibbon() {
       <div className="mx-auto max-w-7xl px-4 py-14 md:px-6">
         <Reveal>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-clinical">
-                {labels.mediaEyebrow}
-              </p>
-              <h2 id="field-journal-title" className="mt-2 text-2xl font-semibold text-navy md:text-3xl">
-                {labels.mediaTitle}
-              </h2>
-            </div>
+            <h2 id="field-journal-title" className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+              {labels.mediaTitle}
+            </h2>
             <p className="max-w-md text-sm text-slate">{labels.mediaNote}</p>
           </div>
         </Reveal>

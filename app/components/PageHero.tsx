@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Eyebrow } from "./TruthBadge";
 import { Reveal } from "./Reveal";
 
@@ -5,10 +6,12 @@ export function PageHero({
   eyebrow,
   title,
   subhead,
+  actions,
 }: {
   eyebrow: string;
   title: string;
   subhead?: string;
+  actions?: ReactNode;
 }) {
   return (
     <header className="border-b border-[#D8DCEB]/60 bg-white">
@@ -23,6 +26,7 @@ export function PageHero({
               {subhead}
             </p>
           ) : null}
+          {actions && <div className="mt-6">{actions}</div>}
         </Reveal>
       </div>
     </header>
