@@ -7,14 +7,31 @@ import { PageHero } from "../components/PageHero";
 import { Reveal } from "../components/Reveal";
 import { TruthBadge } from "../components/TruthBadge";
 import { WhatsAppLink } from "../components/WhatsAppLink";
+import { IconArrowUpRight } from "../components/illustrations/HeroIcons";
 
 export default function MenodaoPage() {
   const { t } = useLocale();
   const c = t.menodao;
+  const tryAppLink = (
+    <a
+      href={MENODAO_APP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+    >
+      {c.tryAppCta}
+      <IconArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+    </a>
+  );
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.h1} subhead={c.subhead} />
+      <PageHero
+        eyebrow={c.eyebrow}
+        title={c.h1}
+        subhead={c.subhead}
+        actions={tryAppLink}
+      />
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
@@ -90,14 +107,7 @@ export default function MenodaoPage() {
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href={MENODAO_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy/90"
-              >
-                {c.tryAppCta} ↗
-              </a>
+              {tryAppLink}
               <Link
                 href={ROUTES.impact}
                 className="inline-flex items-center justify-center rounded-xl border border-navy/25 px-5 py-3 text-sm font-semibold text-navy"
