@@ -18,6 +18,9 @@ function apiBase(): string | null {
 
 export async function POST(request: Request) {
   try {
+    if (Number(request.headers.get("content-length")) > 65536) {
+      return NextResponse.json({ ok: false }, { status: 413 });
+    }
     const form = await request.formData();
     const formId = String(form.get("formId") || "");
 
@@ -25,7 +28,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: "Unknown form" }, { status: 400 });
     }
 
-    const fields: Record<string, string | string[]> = {};
+    if (form.getAll("website_url").some(value => value !== "")) {
+      return NextResponse.json({ ok: false }, { status: 400 });
+    }
+    form.delete("website_url");
+    const fields: Record<string, string | string[]> = Object.create(null);
     for (const [key, value] of form.entries()) {
       if (key === "formId" || typeof value !== "string") continue;
       const existing = fields[key];
