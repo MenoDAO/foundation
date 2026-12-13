@@ -122,6 +122,10 @@ export function SubmitButton({
   const { t } = useLocale();
 
   return (
+    <>
+    <div hidden aria-hidden="true">
+      <input type="text" name="website_url" tabIndex={-1} autoComplete="off" />
+    </div>
     <button
       type="submit"
       disabled={pending}
@@ -129,5 +133,6 @@ export function SubmitButton({
     >
       {pending ? t.common.submitting : label}
     </button>
+    </>
   );
 }
