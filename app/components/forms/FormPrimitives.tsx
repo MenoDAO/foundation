@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Turnstile } from "./Turnstile";
 import { useLocale } from "../../lib/locale";
 
 export function Field({
@@ -89,11 +90,17 @@ export function FormStatus({
 export function useFormSubmit(formId: string) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
+  const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const verification = <Turnstile key={attempt} action={formId} onToken={setToken} />;
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!token || status === "submitting") return;
     const form = event.currentTarget;
     const data = new FormData(form);
     data.set("formId", formId);
+    data.set("cf-turnstile-response", token);
 
     setStatus("submitting");
     try {
@@ -106,17 +113,22 @@ export function useFormSubmit(formId: string) {
       form.reset();
     } catch {
       setStatus("error");
+    } finally {
+      setToken("");
+      setAttempt(n => n + 1);
     }
   }
 
-  return { status, onSubmit };
+  return { status, onSubmit, verification, verified: Boolean(token) };
 }
 
 export function SubmitButton({
   label,
+  verified,
   pending,
 }: {
   label: string;
+  verified: boolean;
   pending: boolean;
 }) {
   const { t } = useLocale();
@@ -128,7 +140,7 @@ export function SubmitButton({
     </div>
     <button
       type="submit"
-      disabled={pending}
+      disabled={pending || !verified}
       className="inline-flex items-center justify-center rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
     >
       {pending ? t.common.submitting : label}

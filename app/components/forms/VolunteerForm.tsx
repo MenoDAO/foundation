@@ -16,7 +16,7 @@ const optionalLicense = new Set(["chv", "student"]);
 
 export function VolunteerForm() {
   const { t } = useLocale();
-  const { status, onSubmit } = useFormSubmit("form-volunteer-intake");
+  const { status, onSubmit, verification, verified } = useFormSubmit("form-volunteer-intake");
   const [cadre, setCadre] = useState("");
   const f = t.forms.volunteer;
   const licenseRequired = cadre !== "" && !optionalLicense.has(cadre);
@@ -86,9 +86,10 @@ export function VolunteerForm() {
         {f.mentorship}
       </label>
       <ConsentBox id="dpa" label={t.common.dpaConsent} required />
+      {verification}
       <FormStatus status={status === "submitting" ? "idle" : status} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <SubmitButton label={t.involved.volunteerSubmit} pending={status === "submitting"} />
+        <SubmitButton verified={verified} label={t.involved.volunteerSubmit} pending={status === "submitting"} />
         <WhatsAppLink className="text-sm font-medium text-navy">
           {t.involved.whatsappVolunteer}
         </WhatsAppLink>

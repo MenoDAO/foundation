@@ -32,6 +32,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false }, { status: 400 });
     }
     form.delete("website_url");
+    const token = form.get("cf-turnstile-response");
+    if (typeof token !== "string" || !/^[!-~]{1,2048}$/.test(token)) {
+      return NextResponse.json({ ok: false }, { status: 403 });
+    }
+    form.delete("cf-turnstile-response");
     const fields: Record<string, string | string[]> = Object.create(null);
     for (const [key, value] of form.entries()) {
       if (key === "formId" || typeof value !== "string") continue;
@@ -53,7 +58,7 @@ export async function POST(request: Request) {
 
     const res = await fetch(`${backend}/public/foundation/inquiries`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-foundation-turnstile": token },
       body: JSON.stringify({ formId, fields }),
       cache: "no-store",
     });

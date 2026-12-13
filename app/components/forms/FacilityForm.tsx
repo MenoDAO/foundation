@@ -13,7 +13,7 @@ import {
 
 export function FacilityForm() {
   const { t } = useLocale();
-  const { status, onSubmit } = useFormSubmit("form-facility-inquiry");
+  const { status, onSubmit, verification, verified } = useFormSubmit("form-facility-inquiry");
   const f = t.forms.facility;
 
   return (
@@ -80,9 +80,10 @@ export function FacilityForm() {
         </Field>
       </div>
       <ConsentBox id="dpa" label={t.common.dpaConsent} required />
+      {verification}
       <FormStatus status={status === "submitting" ? "idle" : status} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <SubmitButton label={t.involved.facilitySubmit} pending={status === "submitting"} />
+        <SubmitButton verified={verified} label={t.involved.facilitySubmit} pending={status === "submitting"} />
         <WhatsAppLink className="text-sm font-medium text-navy">
           {t.involved.whatsappFacility}
         </WhatsAppLink>

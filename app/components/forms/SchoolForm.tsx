@@ -13,7 +13,7 @@ import {
 
 export function SchoolForm() {
   const { t } = useLocale();
-  const { status, onSubmit } = useFormSubmit("form-school-intake");
+  const { status, onSubmit, verification, verified } = useFormSubmit("form-school-intake");
   const f = t.forms.school;
 
   return (
@@ -79,9 +79,10 @@ export function SchoolForm() {
         required
       />
       <ConsentBox id="dpa" label={t.common.dpaConsent} required />
+      {verification}
       <FormStatus status={status === "submitting" ? "idle" : status} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <SubmitButton label={t.involved.schoolsSubmit} pending={status === "submitting"} />
+        <SubmitButton verified={verified} label={t.involved.schoolsSubmit} pending={status === "submitting"} />
         <WhatsAppLink className="text-sm font-medium text-navy">
           {t.involved.whatsappBook}
         </WhatsAppLink>

@@ -13,7 +13,7 @@ import {
 
 export function ContactForm() {
   const { t } = useLocale();
-  const { status, onSubmit } = useFormSubmit("form-general-contact");
+  const { status, onSubmit, verification, verified } = useFormSubmit("form-general-contact");
   const f = t.forms.general;
 
   return (
@@ -46,8 +46,9 @@ export function ContactForm() {
         <textarea id="message" name="message" required rows={5} className={fieldClass} />
       </Field>
       <ConsentBox id="dpa" label={t.common.dpaConsent} required />
+      {verification}
       <FormStatus status={status === "submitting" ? "idle" : status} />
-      <SubmitButton label={t.contact.formSubmit} pending={status === "submitting"} />
+      <SubmitButton verified={verified} label={t.contact.formSubmit} pending={status === "submitting"} />
     </form>
   );
 }
