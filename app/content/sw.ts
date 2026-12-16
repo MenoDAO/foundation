@@ -499,6 +499,7 @@ export const sw: Content = {
     baseDetail: "Mikindani Hospital Dental Unit, Mikindani, Mombasa, Kenya",
     endpointsTitle: "Barua pepe za Moja kwa Moja",
     endpoints: [
+      { email: EMAILS.founder, purpose: "Wasiliana na Dkt. Said, Mwanzilishi" },
       { email: EMAILS.general, purpose: "Mawasiliano ya jumla ya kitaasisi" },
       { email: EMAILS.outreach, purpose: "Ufikaji na kuweka ziara shuleni" },
       {
