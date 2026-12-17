@@ -1,6 +1,7 @@
 /** Published institutional inboxes only. */
 export const EMAILS = {
   general: "info@drpapifoundation.org",
+  founder: "drsaid@drpapifoundation.org",
   outreach: "outreach@drpapifoundation.org",
   partnerships: "partnerships@drpapifoundation.org",
 } as const;
