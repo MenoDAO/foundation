@@ -498,6 +498,7 @@ export const en: Content = {
     baseDetail: LOCATIONS.clinicalBase,
     endpointsTitle: "Direct Email",
     endpoints: [
+      { email: EMAILS.founder, purpose: "Contact Dr. Said, Founder" },
       { email: EMAILS.general, purpose: "General institutional correspondence" },
       { email: EMAILS.outreach, purpose: "Outreach & school visit booking" },
       {
