@@ -8,7 +8,7 @@ module.exports = {
         "navy-deep": "#0A1236",
         "navy-night": "#070D29",
         "navy-soft": "#2B3A9E",
-        clinical: "#0078B4",
+        clinical: "#006394",
         "clinical-light": "#4DB4E8",
         gold: "#F0960A",
         "gold-light": "#FFC24B",

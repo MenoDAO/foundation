@@ -32,7 +32,7 @@ export function HomeHero() {
               {c.h1}
             </h1>
 
-            <p className="mt-5 max-w-[34rem] text-[15px] leading-[1.7] text-slate sm:mt-6 sm:text-base">
+            <p className="mt-5 max-w-[34rem] text-base leading-[1.7] text-slate sm:mt-6 sm:text-base">
               {c.subhead}
             </p>
 
@@ -72,7 +72,7 @@ export function HomeHero() {
               >
                 <div>
                   <dt className="text-sm font-semibold text-navy">{item.label}</dt>
-                  <dd className="mt-1 text-[13px] leading-relaxed text-slate">
+                  <dd className="mt-1 text-sm leading-relaxed text-slate">
                     {item.detail}
                   </dd>
                 </div>
@@ -80,14 +80,14 @@ export function HomeHero() {
             ))}
           </dl>
 
-          <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4 text-[12px] leading-relaxed text-slate sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-6 sm:gap-y-1">
+          <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4 text-sm leading-relaxed text-slate sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-6 sm:gap-y-1">
             <p>
               {c.tertiaryLead}{" "}
               <WhatsAppLink className="font-medium text-navy underline decoration-gold decoration-2 underline-offset-4 transition-colors hover:text-clinical focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
                 {c.tertiaryLink}
               </WhatsAppLink>
             </p>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
               <span>Non-profit Company Limited by Guarantee</span>
               <span aria-hidden className="h-3 w-px bg-line" />
               <span>{h.location}</span>
@@ -97,16 +97,16 @@ export function HomeHero() {
       </div>
 
       <nav aria-label={h.continuumLabel} className="relative border-t border-line bg-white/60">
-        <ol className="mx-auto grid max-w-7xl grid-cols-2 px-4 md:grid-cols-4 md:px-6">
+        <ol className="mx-auto grid max-w-7xl sm:grid-cols-2 px-5 md:grid-cols-4 md:px-6">
           {h.continuum.map((step, i) => {
             const dividers =
               i === 0
                 ? ""
                 : i === 1
-                  ? "border-l border-line pl-4 md:pl-6"
+                  ? "border-t sm:border-t-0 sm:border-l border-line sm:pl-4 md:pl-6"
                   : i === 2
                     ? "border-t border-line md:border-t-0 md:border-l md:pl-6"
-                    : "border-l border-t border-line pl-4 md:border-t-0 md:pl-6";
+                    : "sm:border-l border-t border-line sm:pl-4 md:border-t-0 md:pl-6";
             return (
               <li key={step.step} className={`py-5 pr-4 md:py-6 md:pr-6 ${dividers}`}>
                 <Link
@@ -114,14 +114,14 @@ export function HomeHero() {
                   className="group block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <span className="flex items-baseline gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy/5 text-[10px] font-semibold tabular-nums text-clinical">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy/5 text-[10px] font-semibold tabular-nums text-clinical">
                       {step.step}
                     </span>
                     <span className="text-sm font-semibold text-navy transition-colors duration-200 group-hover:text-clinical group-focus-visible:text-clinical">
                       {step.title}
                     </span>
                   </span>
-                  <span className="mt-1 block pl-8 text-[12px] leading-snug text-slate">
+                  <span className="mt-1 block pl-8 text-sm leading-snug text-slate">
                     {step.detail}
                   </span>
                 </Link>

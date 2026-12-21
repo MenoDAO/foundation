@@ -104,6 +104,15 @@ const FALLBACK_CLINICS: FoundationClinic[] = [
     isNamedPartner: true,
     logoUrl: null,
   },
+  {
+    id: "palm-beach",
+    name: "Palm Beach Hospital",
+    location: "Diani, Kwale, Kenya",
+    chairs: null,
+    isAnchor: false,
+    isNamedPartner: true,
+    logoUrl: null,
+  },
 ];
 
 const FALLBACK_HERO: FoundationHeroContent = {

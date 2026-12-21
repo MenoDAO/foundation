@@ -4,7 +4,7 @@
 
 :root {
   --navy: #1e2878;
-  --clinical: #0078b4;
+  --clinical: #006394;
   --gold: #f0960a;
   --muted: #aaaaaa;
   --surface: #f8f9fc;
@@ -127,4 +127,21 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Keep in-page destinations clear of the sticky navigation. */
+html { scroll-padding-top: 4.75rem; }
+main :is(section, article, div)[id] { scroll-margin-top: .75rem; }
+main :is(h2, h3) { text-wrap: balance; }
+main :is(p, a, td, th), footer a { overflow-wrap: anywhere; }
+main form, main fieldset { min-width: 0; }
+main form :is(input[type="checkbox"], input[type="radio"]) {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.reveal:focus-within { opacity: 1; transform: none; }
+@media (max-width: 480px) {
+  main table :is(td, th) { padding: .75rem .625rem; }
 }

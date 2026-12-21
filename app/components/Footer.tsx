@@ -13,13 +13,13 @@ export function Footer() {
 
   return (
     <footer className="bg-navy text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:px-6 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-2 md:px-6 lg:grid-cols-[1.2fr_0.8fr_1fr_1.25fr]">
         <div className="md:col-span-2 lg:col-span-1">
           <div className="[&_.text-slate]:!text-white/70">
             <BrandMark onDark />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-white/75">{t.footer.tagline}</p>
-          <p className="mt-3 text-xs leading-relaxed text-white/60">{t.footer.legalForm}</p>
+          <p className="mt-3 text-xs leading-relaxed text-white/80">{t.footer.legalForm}</p>
         </div>
 
         <FooterCol title={t.footer.explore}>
@@ -47,7 +47,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/55 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-white/80 md:flex-row md:items-center md:justify-between md:px-6">
           <p>
             © {year} {t.footer.copyright}
           </p>
@@ -67,8 +67,8 @@ function FooterCol({
 }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">{title}</p>
-      <div className="mt-4 flex flex-col gap-2 text-sm text-white/80 [&>a]:break-words [&>a:hover]:text-white">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-light">{title}</p>
+      <div className="mt-4 flex flex-col gap-3 text-[15px] text-white/90 [&>a]:break-words [&>a:hover]:text-white">
         {children}
       </div>
     </div>

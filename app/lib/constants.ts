@@ -51,6 +51,7 @@ export const ROUTES = {
   story: "/our-story",
   work: "/what-we-do",
   menodao: "/menodao",
+  menoAI: `${MENODAO_LANDING_URL}/menoai`,
   impact: "/impact",
   involved: "/get-involved",
   contact: "/contact",

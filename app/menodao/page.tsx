@@ -34,10 +34,10 @@ export default function MenodaoPage() {
       />
 
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-2xl font-semibold text-navy md:text-3xl">
+              <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
                 {c.rulesTitle}
               </h2>
               <TruthBadge category="pilot" />
@@ -65,9 +65,9 @@ export default function MenodaoPage() {
       </section>
 
       <section className="border-t border-[#D8DCEB]/60 bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
-            <h2 className="text-2xl font-semibold text-navy md:text-3xl">{c.flowTitle}</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">{c.flowTitle}</h2>
           </Reveal>
           <ol className="mt-8 grid gap-5 md:grid-cols-2">
             {c.flow.map((step, i) => (
@@ -77,7 +77,7 @@ export default function MenodaoPage() {
                 as="li"
                 className="h-full rounded-2xl border border-[#D8DCEB]/60 bg-white p-6"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#865009]">
                   {t.common.stepLabel} {i + 1}
                 </p>
                 <h3 className="mt-3 text-lg font-semibold text-navy md:text-xl">
@@ -91,9 +91,9 @@ export default function MenodaoPage() {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
-            <h2 className="text-2xl font-semibold text-navy md:text-3xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
               {c.safeguardsTitle}
             </h2>
             <ul className="mt-6 space-y-4">

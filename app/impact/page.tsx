@@ -27,7 +27,7 @@ export default function ImpactPage() {
       <PageHero eyebrow={c.eyebrow} title={c.h1} subhead={c.subhead} />
 
       <section className="border-b border-[#D8DCEB]/60 bg-navy text-white">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3 md:px-6">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:grid-cols-2 lg:grid-cols-3 md:px-6">
           {c.strip.map((item, i) => (
             <div key={item.label}>
               <p className="text-4xl font-bold tracking-tight text-gold">
@@ -41,7 +41,7 @@ export default function ImpactPage() {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {c.cards.map((card, i) => (
               <Reveal key={card.title} delay={i * 70} as="article">
@@ -56,7 +56,7 @@ export default function ImpactPage() {
                     ) : null}
                   </p>
                   <h3 className="mt-2 text-lg font-semibold text-navy">{card.label}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate">{card.note}</p>
+                  <p className="mt-3 flex-1 text-base leading-relaxed text-slate">{card.note}</p>
                   <p className="mt-4 text-xs text-slate">
                     <span className="font-semibold text-navy">{t.common.dataSource} </span>
                     {card.source}
@@ -69,10 +69,10 @@ export default function ImpactPage() {
       </section>
 
       <section id="truth-appendix" className="scroll-mt-24 border-t border-[#D8DCEB]/60 bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
             <Eyebrow>{c.truthEyebrow}</Eyebrow>
-            <h2 className="mt-3 text-2xl font-semibold text-navy md:text-3xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-navy md:text-4xl">
               {c.truthTitle}
             </h2>
             <p className="mt-5 max-w-4xl text-base leading-relaxed text-slate">{c.truthBody}</p>

@@ -16,6 +16,7 @@ export const en: Content = {
       { href: ROUTES.story, label: "Our Story" },
       { href: ROUTES.work, label: "What We Do" },
       { href: ROUTES.menodao, label: "MenoDAO" },
+      { href: ROUTES.menoAI, label: "Meno AI" },
       { href: ROUTES.impact, label: "Our Impact" },
       { href: ROUTES.involved, label: "Get Involved" },
       { href: ROUTES.contact, label: "Contact" },

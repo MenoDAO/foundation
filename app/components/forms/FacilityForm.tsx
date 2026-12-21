@@ -19,28 +19,28 @@ export function FacilityForm() {
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
       {/* Do not list any clinic name beyond Mikindani Hospital Dental Unit. */}
-      <Field id="facilityName" label={f.name} required>
-        <input id="facilityName" name="facilityName" required className={fieldClass} />
+      <Field id="facility-facilityName" label={f.name} required>
+        <input id="facility-facilityName" name="facilityName" required className={fieldClass} />
       </Field>
-      <Field id="location" label={f.location} required>
-        <input id="location" name="location" required className={fieldClass} />
+      <Field id="facility-location" label={f.location} required>
+        <input id="facility-location" name="location" required className={fieldClass} />
       </Field>
-      <Field id="accreditation" label={f.accreditation} required>
+      <Field id="facility-accreditation" label={f.accreditation} required>
         <input
-          id="accreditation"
+          id="facility-accreditation"
           name="accreditation"
           required
           className={fieldClass}
           placeholder="e.g. KMPDC license no."
         />
       </Field>
-      <Field id="director" label={f.director} required>
-        <input id="director" name="director" required className={fieldClass} />
+      <Field id="facility-director" label={f.director} required>
+        <input id="facility-director" name="director" required className={fieldClass} />
       </Field>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field id="classification" label={f.classification} required>
+        <Field id="facility-classification" label={f.classification} required>
           <select
-            id="classification"
+            id="facility-classification"
             name="classification"
             required
             className={fieldClass}
@@ -56,8 +56,8 @@ export function FacilityForm() {
             ))}
           </select>
         </Field>
-        <Field id="chairs" label={f.chairs} required>
-          <input id="chairs" name="chairs" type="number" min={1} required className={fieldClass} />
+        <Field id="facility-chairs" label={f.chairs} required>
+          <input id="facility-chairs" name="chairs" type="number" min={1} required className={fieldClass} />
         </Field>
       </div>
       <fieldset>
@@ -72,14 +72,14 @@ export function FacilityForm() {
         </div>
       </fieldset>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field id="phone" label={f.phone} required>
-          <input id="phone" name="phone" type="tel" required className={fieldClass} />
+        <Field id="facility-phone" label={f.phone} required>
+          <input id="facility-phone" name="phone" type="tel" required className={fieldClass} />
         </Field>
-        <Field id="email" label={f.email} required>
-          <input id="email" name="email" type="email" required className={fieldClass} />
+        <Field id="facility-email" label={f.email} required>
+          <input id="facility-email" name="email" type="email" required className={fieldClass} />
         </Field>
       </div>
-      <ConsentBox id="dpa" label={t.common.dpaConsent} required />
+      <ConsentBox id="facility-dpa" name="dpa" label={t.common.dpaConsent} required />
       {verification}
       <FormStatus status={status === "submitting" ? "idle" : status} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

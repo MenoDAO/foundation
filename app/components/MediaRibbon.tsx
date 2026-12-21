@@ -37,7 +37,7 @@ export function MediaRibbon() {
 
   return (
     <section className="border-y border-line bg-white" aria-labelledby="field-journal-title">
-      <div className="mx-auto max-w-7xl px-4 py-14 md:px-6">
+      <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
         <Reveal>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <h2 id="field-journal-title" className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
@@ -57,7 +57,7 @@ export function MediaRibbon() {
               labels.imageCaption;
             return (
               <Reveal key={`${item.id}-${index}`} delay={index * 60}>
-                <article className="group relative aspect-[4/5] overflow-hidden border border-line bg-navy-deep">
+                <article className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-navy-deep">
                   {item.kind === "video" ? (
                     <SpeedVideo
                       key={item.src}
@@ -76,14 +76,14 @@ export function MediaRibbon() {
                       src={item.src}
                       alt={alt}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
                     />
                   )}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent px-3 pb-3 pt-10">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-white/70">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/70 to-transparent px-3 pb-3 pt-10">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-white/90">
                       {item.kind === "video" ? labels.videoLabel : labels.photoLabel}
                     </p>
-                    <p className="mt-0.5 line-clamp-2 text-[11px] font-medium leading-snug text-white">
+                    <p className="mt-0.5 line-clamp-2 text-sm font-medium leading-snug text-white">
                       {caption || alt}
                     </p>
                   </div>

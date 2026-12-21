@@ -18,9 +18,9 @@ export default function ContactPage() {
       <PageHero eyebrow={c.eyebrow} title={c.h1} subhead={c.subhead} />
 
       <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-2 md:px-6">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-2 md:px-6">
           <Reveal>
-            <h2 className="text-2xl font-semibold text-navy md:text-3xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
               {c.locationsTitle}
             </h2>
             <div className="mt-6 space-y-4">
@@ -55,7 +55,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h2 className="text-2xl font-semibold text-navy md:text-3xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
               {c.endpointsTitle}
             </h2>
             <ul className="mt-6 space-y-3">
@@ -86,9 +86,9 @@ export default function ContactPage() {
       </section>
 
       <section className="border-t border-[#D8DCEB]/60 bg-surface">
-        <div className="mx-auto max-w-3xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-3xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
-            <h2 className="text-2xl font-semibold text-navy md:text-3xl">{c.formTitle}</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">{c.formTitle}</h2>
             <p className="mt-2 text-sm text-slate">
               {t.common.submissionsRouted}{" "}
               <a className="font-medium text-clinical" href={`mailto:${EMAILS.general}`}>

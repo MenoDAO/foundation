@@ -20,7 +20,7 @@ export function Field({
   const { t } = useLocale();
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-2">
       <label htmlFor={id} className="text-sm font-medium text-navy">
         {label}
         {required ? (
@@ -35,13 +35,15 @@ export function Field({
 }
 
 export const fieldClass =
-  "w-full rounded-xl border border-[#D8DCEB]/80 bg-white px-3 py-2.5 text-base text-ink outline-none ring-navy/20 placeholder:text-muted focus:border-clinical focus:ring-2";
+  "min-h-11 min-w-0 w-full rounded-lg border border-[#8490ad] bg-white px-3 py-2.5 text-base text-ink outline-none ring-navy/20 placeholder:text-slate focus:border-clinical focus:ring-2";
 
 export function ConsentBox({
   id,
+  name = id,
   label,
   required,
 }: {
+  name?: string;
   id: string;
   label: string;
   required?: boolean;
@@ -50,7 +52,7 @@ export function ConsentBox({
     <label className="flex gap-3 rounded-2xl border border-[#D8DCEB]/60 bg-card px-4 py-3 text-sm leading-relaxed text-slate">
       <input
         id={id}
-        name={id}
+        name={name}
         type="checkbox"
         required={required}
         className="mt-1 h-4 w-4 shrink-0 accent-navy"
@@ -141,7 +143,7 @@ export function SubmitButton({
     <button
       type="submit"
       disabled={pending || !verified}
-      className="inline-flex items-center justify-center rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
+      className="inline-flex items-center justify-center rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
     >
       {pending ? t.common.submitting : label}
     </button>

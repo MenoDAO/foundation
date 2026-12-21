@@ -16,6 +16,7 @@ export const sw: Content = {
       { href: ROUTES.story, label: "Historia" },
       { href: ROUTES.work, label: "Kazi Yetu" },
       { href: ROUTES.menodao, label: "MenoDAO" },
+      { href: ROUTES.menoAI, label: "Meno AI" },
       { href: ROUTES.impact, label: "Athari" },
       { href: ROUTES.involved, label: "Shiriki" },
       { href: ROUTES.contact, label: "Wasiliana" },

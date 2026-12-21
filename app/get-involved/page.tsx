@@ -18,7 +18,7 @@ export default function GetInvolvedPage() {
       <PageHero eyebrow={c.eyebrow} title={c.h1} subhead={c.subhead} />
 
       <section id="get-involved" className="scroll-mt-24 bg-white">
-        <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl space-y-16 px-5 py-12 md:px-6 md:py-20">
           <Pathway
             id="pathway-schools"
             kicker={`${t.common.pathwayLabel} 1`}
@@ -51,13 +51,15 @@ export default function GetInvolvedPage() {
               id="pathway-donors"
               className="scroll-mt-24 rounded-2xl border border-[#D8DCEB]/60 bg-sand p-6 md:p-8"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#865009]">
                 {t.common.pathwayLabel} 4
               </p>
-              <h2 className="mt-2 text-2xl font-semibold text-navy md:text-3xl">
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-navy md:text-4xl">
                 {c.donorsTitle}
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate">{c.donorsBody}</p>
+              <p className="mt-4 text-base leading-relaxed text-slate">
+                {c.donorsBody}
+              </p>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 {c.packages.map((pack, i) => (
                   <div
@@ -67,19 +69,24 @@ export default function GetInvolvedPage() {
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clinical">
                       {t.common.packageLabel} {String.fromCharCode(65 + i)}
                     </p>
-                    <h3 className="mt-2 text-lg font-semibold text-navy">{pack.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate">{pack.body}</p>
+                    <h3 className="mt-2 text-lg font-semibold text-navy">
+                      {pack.title}
+                    </h3>
+                    <p className="mt-2 text-base leading-relaxed text-slate">
+                      {pack.body}
+                    </p>
                   </div>
                 ))}
               </div>
               <p className="mt-6 text-sm text-slate">
                 {c.donorsContactLead}{" "}
-                <a className="font-semibold text-navy" href={`mailto:${EMAILS.partnerships}`}>
+                <a
+                  className="font-semibold text-navy"
+                  href={`mailto:${EMAILS.partnerships}`}
+                >
                   {EMAILS.partnerships}
                 </a>
               </p>
-              {/* PLACEHOLDER: insert real phone number before launch */}
-              <p className="mt-2 text-sm text-muted">{t.common.phonePlaceholderLabel}</p>
               <WhatsAppLink className="mt-3 text-sm font-medium text-navy">
                 {t.menodao.deskCta}
               </WhatsAppLink>
@@ -108,14 +115,20 @@ function Pathway({
     <Reveal>
       <article
         id={id}
-        className="scroll-mt-24 rounded-2xl border border-[#D8DCEB]/60 bg-card p-6 md:p-8"
+        className="scroll-mt-24 grid items-start gap-6 border-t border-line pt-8 lg:grid-cols-[2fr_3fr] lg:gap-14"
       >
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-clinical">
-          {kicker}
-        </p>
-        <h2 className="mt-2 text-2xl font-semibold text-navy md:text-3xl">{title}</h2>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate">{body}</p>
-        <div className="mt-8 rounded-2xl border border-[#D8DCEB]/60 bg-white p-5 md:p-6">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-clinical">
+            {kicker}
+          </p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+            {title}
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate">
+            {body}
+          </p>
+        </div>
+        <div className="min-w-0 rounded-xl bg-surface p-4 sm:p-7">
           {children}
         </div>
       </article>

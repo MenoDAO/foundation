@@ -18,11 +18,11 @@ export function SchoolForm() {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4" noValidate={false}>
-      <Field id="institution" label={f.institution} required>
-        <input id="institution" name="institution" required className={fieldClass} />
+      <Field id="school-institution" label={f.institution} required>
+        <input id="school-institution" name="institution" required className={fieldClass} />
       </Field>
-      <Field id="county" label={f.county} required>
-        <select id="county" name="county" required className={fieldClass} defaultValue="">
+      <Field id="school-county" label={f.county} required>
+        <select id="school-county" name="county" required className={fieldClass} defaultValue="">
           <option value="" disabled>
             {t.common.selectCounty}
           </option>
@@ -34,24 +34,24 @@ export function SchoolForm() {
         </select>
       </Field>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field id="contact" label={f.contact} required>
-          <input id="contact" name="contact" required className={fieldClass} />
+        <Field id="school-contact" label={f.contact} required>
+          <input id="school-contact" name="contact" required className={fieldClass} />
         </Field>
-        <Field id="role" label={f.role} required>
-          <input id="role" name="role" required className={fieldClass} />
+        <Field id="school-role" label={f.role} required>
+          <input id="school-role" name="role" required className={fieldClass} />
         </Field>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field id="whatsapp" label={f.whatsapp} required>
-          <input id="whatsapp" name="whatsapp" type="tel" required className={fieldClass} />
+        <Field id="school-whatsapp" label={f.whatsapp} required>
+          <input id="school-whatsapp" name="whatsapp" type="tel" required className={fieldClass} />
         </Field>
-        <Field id="email" label={f.email} optional>
-          <input id="email" name="email" type="email" className={fieldClass} />
+        <Field id="school-email" label={f.email} optional>
+          <input id="school-email" name="email" type="email" className={fieldClass} />
         </Field>
       </div>
-      <Field id="population" label={f.population} required>
+      <Field id="school-population" label={f.population} required>
         <input
-          id="population"
+          id="school-population"
           name="population"
           type="number"
           min={1}
@@ -70,15 +70,15 @@ export function SchoolForm() {
           ))}
         </div>
       </fieldset>
-      <Field id="timing" label={f.timing} required>
-        <input id="timing" name="timing" required className={fieldClass} />
+      <Field id="school-timing" label={f.timing} required>
+        <input id="school-timing" name="timing" required className={fieldClass} />
       </Field>
       <ConsentBox
-        id="safeguarding"
+        id="school-safeguarding" name="safeguarding"
         label={t.common.safeguardingConsent}
         required
       />
-      <ConsentBox id="dpa" label={t.common.dpaConsent} required />
+      <ConsentBox id="school-dpa" name="dpa" label={t.common.dpaConsent} required />
       {verification}
       <FormStatus status={status === "submitting" ? "idle" : status} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

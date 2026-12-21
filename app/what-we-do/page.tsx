@@ -20,10 +20,10 @@ export default function WhatWeDoPage() {
       <PageHero eyebrow={c.eyebrow} title={c.title} subhead={c.intro} />
 
       <section id="tabasamu" className="scroll-mt-24 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-2xl font-semibold text-navy md:text-3xl">
+              <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
                 {c.tabasamuTitle}
               </h2>
               <TruthBadge category="protocol" />
@@ -59,9 +59,9 @@ export default function WhatWeDoPage() {
         id="anchor-clinical-base"
         className="scroll-mt-24 border-t border-[#D8DCEB]/60 bg-card"
       >
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
-            <h2 className="text-2xl font-semibold text-navy md:text-3xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
               {c.clinicalTitle}
             </h2>
             <p className="mt-5 max-w-4xl text-base leading-relaxed text-slate">
@@ -98,10 +98,10 @@ export default function WhatWeDoPage() {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-2xl font-semibold text-navy md:text-3xl">
+              <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
                 {c.menodaoTitle}
               </h2>
               <TruthBadge category="pilot" />
@@ -120,7 +120,7 @@ export default function WhatWeDoPage() {
       </section>
 
       <section id="menoai" className="scroll-mt-24 border-t border-[#D8DCEB]/60 bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <Reveal>
             <div className="rounded-2xl border border-[#D8DCEB]/60 bg-white p-6 md:p-8">
               <div className="flex flex-wrap items-center gap-3">

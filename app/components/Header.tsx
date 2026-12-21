@@ -26,19 +26,27 @@ export function Header() {
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          event.currentTarget
+            .querySelector<HTMLButtonElement>('[aria-controls="mobile-nav"]')
+            ?.focus();
+        }
+      }}
       className={`sticky top-0 z-50 border-b transition-colors ${
         scrolled
           ? "border-[#D8DCEB]/80 bg-white/95 backdrop-blur-md"
           : "border-transparent bg-surface/90 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
+      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-3 px-5 md:px-6">
         <div className="shrink-0">
           <BrandMark compact />
         </div>
 
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:gap-1 lg:flex"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:gap-1 xl:flex"
           aria-label="Primary"
         >
           {t.nav.items.map((item) => {
@@ -50,7 +58,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-xl px-2 py-2 text-[13px] font-medium leading-none transition-colors xl:px-3 xl:text-sm ${
+                className={`whitespace-nowrap rounded-lg px-2 py-3 text-[13px] font-medium leading-none transition-colors xl:px-3 xl:text-sm ${
                   active
                     ? "bg-card text-navy"
                     : "text-slate hover:bg-card hover:text-navy"
@@ -64,7 +72,7 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-2">
           <div
-            className="hidden items-center rounded-xl border border-[#D8DCEB]/60 bg-white p-0.5 sm:flex"
+            className="hidden items-center rounded-lg border border-[#D8DCEB]/60 bg-white p-0.5 sm:flex"
             role="group"
             aria-label={t.nav.languageLabel}
           >
@@ -86,14 +94,14 @@ export function Header() {
 
           <Link
             href={`${ROUTES.involved}#get-involved`}
-            className="hidden whitespace-nowrap rounded-xl bg-gold px-3 py-2 text-[13px] font-semibold leading-none text-ink xl:px-4 xl:text-sm lg:inline-flex"
+            className="hidden whitespace-nowrap rounded-lg bg-gold px-3 py-3 text-[13px] font-semibold leading-none text-ink xl:px-4 xl:text-sm xl:inline-flex"
           >
             {t.nav.cta}
           </Link>
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8DCEB]/60 bg-white text-navy lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D8DCEB]/60 bg-white text-navy xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -109,21 +117,26 @@ export function Header() {
       {open ? (
         <div
           id="mobile-nav"
-          className="border-t border-[#D8DCEB]/60 bg-white lg:hidden"
+          className="max-h-[calc(100dvh-4.25rem)] overflow-auto border-t border-line bg-white xl:hidden"
         >
-          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label="Mobile">
+          <nav
+            className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4"
+            aria-label="Mobile"
+          >
             {t.nav.items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-xl px-3 py-3 text-base font-medium text-navy hover:bg-card"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 text-base font-medium text-navy hover:bg-card"
               >
                 {item.label}
               </Link>
             ))}
             <Link
               href={`${ROUTES.involved}#get-involved`}
-              className="mt-2 rounded-xl bg-gold px-3 py-3 text-center text-base font-semibold text-ink"
+              onClick={() => setOpen(false)}
+              className="mt-2 rounded-lg bg-gold px-3 py-3 text-center text-base font-semibold text-ink"
             >
               {t.nav.cta}
             </Link>
@@ -133,7 +146,7 @@ export function Header() {
                   key={code}
                   type="button"
                   onClick={() => setLocale(code)}
-                  className={`flex-1 rounded-xl border px-3 py-2 text-sm font-medium ${
+                  className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium ${
                     locale === code
                       ? "border-navy bg-navy text-white"
                       : "border-[#D8DCEB]/60 text-slate"

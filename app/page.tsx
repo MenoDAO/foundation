@@ -45,7 +45,7 @@ export default function HomePage() {
       <HomeHero />
 
       <section className="border-t border-line bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <h2 className="max-w-md text-balance text-3xl font-semibold tracking-tight text-navy md:text-4xl">
               {c.challengeTitle}
@@ -60,7 +60,7 @@ export default function HomePage() {
                     </span>
                     <div>
                       <h3 className="text-lg font-semibold text-navy">{card.title}</h3>
-                      <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-slate">{card.body}</p>
+                      <p className="mt-1.5 max-w-prose text-base leading-relaxed text-slate">{card.body}</p>
                     </div>
                   </article>
                 );
@@ -71,7 +71,7 @@ export default function HomePage() {
       </section>
 
       <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-20">
           <h2 className="text-3xl font-semibold tracking-tight text-navy md:text-4xl">{c.pillarsTitle}</h2>
           <p className="mt-3 max-w-prose text-base leading-relaxed text-slate">{t.work.intro}</p>
           <div className="mt-8 grid gap-y-6 md:grid-cols-3 md:gap-x-8">
@@ -83,7 +83,7 @@ export default function HomePage() {
                     <Icon />
                   </span>
                   <h3 className="mt-3 text-xl font-semibold leading-snug text-navy">{pillar.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">{pillar.body}</p>
+                  <p className="mt-2 flex-1 text-base leading-relaxed text-slate">{pillar.body}</p>
                   <Link href={pillar.href}
                     className="mt-4 inline-flex min-h-11 items-center rounded text-sm font-semibold text-navy underline decoration-line underline-offset-4 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">
                     {pillar.cta}
@@ -95,10 +95,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-navy py-12 text-white md:py-14" aria-labelledby="foundation-impact-title">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
+      <section className="bg-navy py-12 text-white md:py-20" aria-labelledby="foundation-impact-title">
+        <div className="mx-auto max-w-7xl px-5 md:px-6">
           <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="foundation-impact-title" className="text-3xl font-semibold tracking-tight">{impactLabel}</h2>
+            <h2 id="foundation-impact-title" className="text-3xl font-semibold tracking-tight md:text-4xl">{impactLabel}</h2>
             <Link href={ROUTES.impact} className="rounded text-sm font-semibold text-gold-light underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
               {t.impact.eyebrow}
             </Link>
@@ -106,11 +106,11 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-3">
             {t.impact.strip.map((stat, index) => (
               <div key={stat.label} className="border-t border-white/15 pt-6">
-                <p className="text-3xl font-semibold tabular-nums text-gold-light md:text-4xl">
+                <p className="text-4xl font-semibold tabular-nums text-gold-light md:text-5xl">
                   <AnimatedStat value={impactValues[index]} />
                 </p>
                 <p className="mt-1 text-sm font-medium text-white">{stat.label}</p>
-                <p className="mt-1 text-xs text-white/75">{stat.caption}</p>
+                <p className="mt-1 text-sm text-white/85">{stat.caption}</p>
               </div>
             ))}
           </div>
@@ -121,17 +121,17 @@ export default function HomePage() {
       <FounderLetter />
 
       <section id="get-involved" className="scroll-mt-24 border-t border-line bg-card">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 md:grid-cols-2 md:px-6 md:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 md:grid-cols-2 md:px-6 md:py-20">
           <Reveal>
-            <h2 className="mt-3 text-2xl font-semibold text-navy md:text-3xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-navy md:text-4xl">
               {c.involvedTitle}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate md:text-base">
+            <p className="mt-4 text-base leading-relaxed text-slate">
               {c.involvedBody}
             </p>
             <Link
               href={ROUTES.involved}
-              className="mt-6 inline-flex items-center gap-2 rounded-sm bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             >
               {c.involvedCta}
               <IconArrowUpRight className="h-4 w-4" />
@@ -144,7 +144,7 @@ export default function HomePage() {
                 <h3 className="mt-4 text-lg font-semibold text-navy md:text-xl">
                   {c.schoolTeaserTitle}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate">
+                <p className="mt-3 text-base leading-relaxed text-slate">
                   {c.schoolTeaserBody}
                 </p>
                 <Link
